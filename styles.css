@@ -1,0 +1,261 @@
+:root {
+  --bg: #f4f5f8;
+  --panel: #ffffff;
+  --text: #1f2430;
+  --muted: #70778a;
+  --line: #dfe2ea;
+  --brand: #4a66ff;
+  --danger: #d64545;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: 20px 14px 40px;
+}
+
+.app-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.7rem;
+}
+
+.app-header p {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.composer form {
+  display: grid;
+  grid-template-columns: 1fr 150px 150px 130px auto;
+  gap: 8px;
+}
+
+.composer input {
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0 12px;
+  font-size: 1rem;
+}
+
+#todoStartDateInput,
+#todoDueDateInput,
+#todoWeekInput,
+#viewWeekInput {
+  padding: 0 10px;
+}
+
+.composer button,
+.toolbar button,
+.item-actions button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#syncButton {
+  background: #eef2ff;
+  color: #2b4bc4;
+}
+
+.sync-status {
+  margin: -6px 0 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.composer button {
+  background: var(--brand);
+  color: #fff;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filter-btn {
+  background: #e9ecf7;
+  color: #37405e;
+}
+
+.filter-btn.is-active {
+  background: #d8e0ff;
+  color: #1f3cd9;
+}
+
+#viewWeekInput {
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.list-wrap {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.todo-main {
+  display: grid;
+  gap: 6px;
+}
+
+.date-range-inputs {
+  display: flex;
+  gap: 8px;
+}
+
+.todo-check {
+  display: inline-flex;
+  align-items: center;
+}
+
+.todo-text-input {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.98rem;
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.todo-text-input[readonly] {
+  cursor: default;
+}
+
+.todo-text-input:not([readonly]) {
+  border-color: var(--line);
+  background: #fbfcff;
+}
+
+.due-date-input {
+  width: 145px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+
+.start-date-input {
+  width: 145px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+
+.due-date-input:disabled {
+  opacity: 1;
+}
+
+.start-date-input:disabled {
+  opacity: 1;
+}
+
+.due-date-input:not(:disabled) {
+  border-color: var(--line);
+  background: #fbfcff;
+  color: var(--text);
+}
+
+.start-date-input:not(:disabled) {
+  border-color: var(--line);
+  background: #fbfcff;
+  color: var(--text);
+}
+
+.todo-item.is-completed .todo-text-input {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.item-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.delete-btn {
+  background: #ffe7e7;
+  color: var(--danger);
+}
+
+.edit-btn {
+  background: #edf0ff;
+  color: #314fc5;
+}
+
+.empty-state {
+  margin: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-state.is-hidden {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 14px 10px 30px;
+  }
+
+  .composer form {
+    grid-template-columns: 1fr;
+  }
+
+  .composer button {
+    height: 44px;
+  }
+
+  .todo-item {
+    grid-template-columns: auto 1fr;
+  }
+
+  .item-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}
